@@ -252,12 +252,17 @@ void NA6PMC::Stepping()
     // non-sensitive volumes treatment
   }
   const auto& cuts = NA6PGenCutParam::Instance();
-  if (cuts.transportMaxAbsZ > 0 || cuts.transportMaxR) {
+  if(cuts.nCuts > 1) {
     float x, y, z;
     TVirtualMC::GetMC()->TrackPosition(x, y, z);
-    if ((cuts.transportMaxAbsZ > 0 && std::abs(z) > cuts.transportMaxAbsZ) ||
-        (cuts.transportMaxR > 0 && x * x + y * y > cuts.transportMaxR * cuts.transportMaxR)) {
-      TVirtualMC::GetMC()->StopTrack();
+    int indexCorrectSlice = -1;
+    for(size_t i = 0; i < cuts.nCuts-1; i++) {
+      if(z > cuts.transportMaxZ[i] && z < cuts.transportMaxZ[i+1]) indexCorrectSlice = i;
+    }
+    if(indexCorrectSlice == -1) TVirtualMC::GetMC()->StopTrack();
+    else {
+      if(cuts.transportMaxAbsX[indexCorrectSlice] != 0 && std::abs(x) > cuts.transportMaxAbsX[indexCorrectSlice] ||
+        cuts.transportMaxAbsY[indexCorrectSlice] != 0 && std::abs(y) > cuts.transportMaxAbsY[indexCorrectSlice]) TVirtualMC::GetMC()->StopTrack();
     }
   }
 }
