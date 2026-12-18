@@ -19,9 +19,9 @@ struct NA6PGenCutParam : public na6p::conf::ConfigurableParamHelper<NA6PGenCutPa
 
   static const int nCuts = 10;
   static const int nSlices = nCuts - 1;
-  float transportMaxAbsX[nSlices] = {20, 0., 0., 0., 0., 0., 0., 0., 0.};  // if positive, do not transport beyound this |X|
-  float transportMaxAbsY[nSlices] = {20, 0., 0., 0., 0., 0., 0., 0., 0.};  // if positive, do not transport beyound this |Y|
-  float transportMaxZ[nCuts] = {-10., 40., 0., 0., 0., 0., 0., 0., 0., 0.};  // if positive, do not transport beyound this Z
+  float transportMaxAbsX[nSlices] = {20, 0., 0., 0., 0., 0., 0., 0., 0.};  
+  float transportMaxAbsY[nSlices] = {20, 0., 0., 0., 0., 0., 0., 0., 0.};  
+  float transportMaxZ[nCuts] = {-10., 85., 0., 0., 0., 0., 0., 0., 0., 0.};
 
   NA6PParamDef(NA6PGenCutParam, "gencut");
 };
